@@ -1,0 +1,2 @@
+description: Use this package when you check a code point against the categories of RFC 5892 (IDNA), such as its Exceptions table, or against the contextual rules of its Appendix A for ZERO WIDTH JOINER, MIDDLE DOT and similar code points.
+class: standard
