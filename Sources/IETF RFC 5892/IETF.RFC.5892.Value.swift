@@ -1,6 +1,6 @@
 extension IETF.RFC.`5892` {
 
-    @frozen public enum Value: Sendable, Hashable, CaseIterable {
+    @frozen public enum Value: Hashable, CaseIterable {
 
         case pvalid
 

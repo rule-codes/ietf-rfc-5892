@@ -2,7 +2,7 @@ internal import Unicode_UCD
 
 extension IETF.RFC.`5892` {
 
-    @frozen public enum Category: Sendable, Hashable, CaseIterable {
+    @frozen public enum Category: Hashable, CaseIterable {
 
         case letterDigits
 
