@@ -22,3 +22,12 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - tvOS 27
 - watchOS 27
 - visionOS 27
+
+## Interface
+
+### IETF_RFC_5892
+
+- `IETF.RFC.5892` (enum)
+- `IETF.RFC.5892.Category` (enum)
+- `IETF.RFC.5892.Rule` (enum)
+- `IETF.RFC.5892.Value` (enum)
