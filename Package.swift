@@ -16,6 +16,7 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/ietf-rfc", branch: "main"),
+        .package(url: "https://github.com/rule-codes/unicode-normalization", branch: "main"),
         .package(url: "https://github.com/rule-codes/unicode-ucd", branch: "main"),
     ],
     targets: [
@@ -23,6 +24,7 @@ let package = Package(
             name: "IETF RFC 5892",
             dependencies: [
                 .product(name: "IETF RFC", package: "ietf-rfc"),
+                .product(name: "Unicode Normalization", package: "unicode-normalization"),
                 .product(name: "Unicode UCD", package: "unicode-ucd"),
             ]
         ),

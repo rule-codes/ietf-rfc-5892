@@ -56,6 +56,21 @@ extension `IETF.RFC.5892 Tests`.Test.Unit {
         #expect(!IETF.RFC.`5892`.Category.unassigned.contains("\u{FFFF}"))
     }
 
+    @Test(arguments: ["A", "\u{03A9}", "\u{00DF}", "\u{03C2}"] as [Unicode.Scalar])
+    func `a code point that case folding changes is Unstable`(_ scalar: Unicode.Scalar) {
+        #expect(IETF.RFC.`5892`.Category.unstable.contains(scalar))
+    }
+
+    @Test(arguments: ["\u{00AA}", "\u{00B5}", "\u{0132}", "\u{FF41}", "\u{2126}"] as [Unicode.Scalar])
+    func `a code point that NFKC changes is Unstable`(_ scalar: Unicode.Scalar) {
+        #expect(IETF.RFC.`5892`.Category.unstable.contains(scalar))
+    }
+
+    @Test(arguments: ["a", "-", "\u{03C0}", "\u{4E00}", "\u{0378}"] as [Unicode.Scalar])
+    func `a code point that NFKC and case folding leave is not Unstable`(_ scalar: Unicode.Scalar) {
+        #expect(!IETF.RFC.`5892`.Category.unstable.contains(scalar))
+    }
+
     @Test
     func `the contextual rules of appendix A allow their contexts`() {
         #expect(Test.allows("\u{0915}\u{094D}\u{200C}", at: 2))
@@ -73,6 +88,11 @@ extension `IETF.RFC.5892 Tests`.Test.Unit {
 extension `IETF.RFC.5892 Tests`.Test.`Edge Case` {
 
     typealias Test = `IETF.RFC.5892 Tests`.Test
+
+    @Test(arguments: ["\u{0390}", "\u{01F0}"] as [Unicode.Scalar])
+    func `a code point that NFKC composes again after case folding is not Unstable`(_ scalar: Unicode.Scalar) {
+        #expect(!IETF.RFC.`5892`.Category.unstable.contains(scalar))
+    }
 
     @Test
     func `the contextual rules of appendix A refuse other contexts`() {

@@ -1,3 +1,4 @@
+internal import Unicode_Normalization
 internal import Unicode_UCD
 
 extension IETF.RFC.`5892` {
@@ -5,6 +6,8 @@ extension IETF.RFC.`5892` {
     @frozen public enum Category: Hashable, CaseIterable {
 
         case letterDigits
+
+        case unstable
 
         case ignorableProperties
 
@@ -38,6 +41,10 @@ extension IETF.RFC.`5892`.Category {
             default:
                 return false
             }
+
+        case .unstable:
+            return properties.changesWhenCaseFolded
+                || Unicode.Normalization.Form.kc.normalize([scalar]) != [scalar]
 
         case .ignorableProperties:
             return properties.isDefaultIgnorableCodePoint || properties.isWhitespace
